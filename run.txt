@@ -1,0 +1,10 @@
+
+
+pm2 restart dumaloq-bot
+
+
+
+pm2 stop dumaloq-bot
+
+pm2 start index.js --name dumaloq-bot
+pm2 save
