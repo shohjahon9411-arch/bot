@@ -1,3 +1,5 @@
+const TOKEN = "9191349905:AAERk3osd2_3_z1fEVKJ5iE9VBSlc2OJt20";
+
 process.on("uncaughtException", (e) => {
   console.log("XATO:", e.code ?? "", e.message);
   process.exit(1);
@@ -11,11 +13,6 @@ const { promisify } = require("node:util");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const TOKEN = (process.env.BOT_TOKEN ?? "9191349905:AAERk3osd2_3_z1fEVKJ5iE9VBSlc2OJt20").trim();
-if (!TOKEN) {
-  console.log("XATO: BOT_TOKEN berilmagan (Render -> Environment)");
-  process.exit(1);
-}
 
 // Render ochiq port kutadi; UptimeRobot ham shu manzilga ping qiladi
 http
@@ -78,7 +75,7 @@ async function makeRound(ctx, video) {
 function enqueue(ctx, video) {
   queue = queue.then(() => makeRound(ctx, video)).catch(() => {});
   return queue;
-} 
+}
 
 bot.on("video", (ctx) => enqueue(ctx, ctx.message.video));
 
