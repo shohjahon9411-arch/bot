@@ -1,4 +1,4 @@
-const TOKEN = "9191349905:AAERk3osd2_3_z1fEVKJ5iE9VBSlc2OJt20";
+const TOKEN = "9170401400:AAEvWxe1Wu9m-JlKAyRJdRKl419axobzreM";
 
 process.on("uncaughtException", (e) => {
   console.log("XATO:", e.code ?? "", e.message);
